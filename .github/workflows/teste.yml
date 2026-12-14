@@ -1,0 +1,23 @@
+# Instala do zero nos tres sistemas e desenha um video de verdade.
+name: teste
+on: { push: { branches: [main] }, pull_request: {}, workflow_dispatch: {} }
+permissions: { contents: read }
+jobs:
+  instalar:
+    strategy: { fail-fast: false, matrix: { os: [windows-latest, macos-latest, ubuntu-latest] } }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalar (Windows)
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: powershell -ExecutionPolicy Bypass -File instalar.ps1 -SemModelos
+      - name: Instalar (Mac e Linux)
+        if: runner.os != 'Windows'
+        run: bash instalar.sh --sem-modelos
+      - name: Exemplo
+        shell: bash
+        run: ~/.kagami/kagami novo teste --exemplo ritmo && ~/.kagami/kagami provas teste && ~/.kagami/kagami render teste --rascunho
+      - uses: actions/upload-artifact@v4
+        with: { name: "video-${{ runner.os }}", path: "teste/*.mp4" }

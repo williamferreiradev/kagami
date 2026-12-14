@@ -1,0 +1,5 @@
+{
+  "name": "kagami",
+  "owner": { "name": "William Ferreira" },
+  "plugins": [{ "name": "kagami", "source": "./", "description": "O espelho de quem está começando a editar: um vídeo que tu ama vira um vídeo teu." }]
+}

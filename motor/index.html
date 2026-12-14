@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Kagami 鏡</title><link rel="stylesheet" href="motor.css"></head>
+<body>
+<div id="palco">
+  <div id="cam"><div id="baseg"></div><div id="cenas"></div></div>
+  <canvas id="grao" width="1280" height="2120"></canvas>
+  <div id="brilho"></div><div id="flash"></div><div id="leg"></div>
+</div>
+<!-- dados.js e montado na hora pelo kagami.py: palavras, estilo, duracao da voz e videos -->
+<script src="dados.js"></script>
+<script src="motor.js"></script>
+<script src="pecas.js"></script>
+<script>addEventListener('error', e => { const l = /cenas\.js[^:]*:(\d+)/.exec((e.error && e.error.stack) || '') || (/cenas\.js/.test(e.filename || '') && [0, e.lineno]); window.ERRO_CENAS = window.ERRO_CENAS || e.message.replace(/^Uncaught (Error: )?/, '') + (l ? ` (cenas.js, linha ${l[1]})` : ''); });</script>
+<script src="cenas.js"></script>
+<script>comecar()</script>
+</body></html>

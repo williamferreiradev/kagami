@@ -1,0 +1,10 @@
+{
+  "name": "kagami",
+  "version": "1.0.0",
+  "description": "Mostra um vídeo que tu ama, recebe um novo com a tua cara. Tira o DNA de Reels, TikToks e Shorts, edita gravação de celular e cria vídeos verticais do zero.",
+  "author": { "name": "William Ferreira", "url": "https://github.com/williamferreiradev" },
+  "homepage": "https://github.com/williamferreiradev/kagami",
+  "repository": "https://github.com/williamferreiradev/kagami",
+  "license": "MIT",
+  "keywords": ["video", "reels", "tiktok", "shorts", "edicao", "motion", "legenda", "portugues"]
+}

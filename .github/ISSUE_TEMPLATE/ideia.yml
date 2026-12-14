@@ -1,0 +1,12 @@
+name: Tenho uma ideia
+description: Peça nova, estilo novo, tipo de vídeo, qualquer melhoria
+labels: [ideia]
+body:
+  - type: textarea
+    attributes:
+      label: Qual é a ideia?
+      description: Se for inspirada num vídeo, cola o link e diz o segundo.
+    validations: { required: true }
+  - type: textarea
+    attributes:
+      label: Para quem isso ajuda?

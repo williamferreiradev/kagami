@@ -1,0 +1,13 @@
+# Versoes travadas de proposito: "tudo na ultima" quebra (ex.: faster-whisper 1.2.1 nao abre audio com av 17+).
+faster-whisper==1.2.1
+av==15.1.0
+kokoro-onnx==0.6.1
+playwright==1.66.0
+imageio-ffmpeg==0.8.2
+numpy==2.5.5
+onnxruntime==1.32.0
+ctranslate2==4.9.3
+pillow==13.0.0
+soundfile==0.14.0
+# O yt-dlp acompanha as mudancas dos sites, entao este pode subir.
+yt-dlp>=2026.12.12

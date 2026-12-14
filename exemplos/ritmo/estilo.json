@@ -1,0 +1,6 @@
+{
+ "cores": {"fundo": "#F2EBDD", "texto": "#14110F", "destaque": "#E5341D", "apoio": "#2F5D50"},
+ "fundo": "papel", "cartao": "papel", "fonte": "bricolage", "fonte_texto": "inter", "cantos": 22,
+ "granulado": 0.05, "camera": 1, "transicao": "desliza", "fps": 30,
+ "legenda": {"estilo": "caixa", "y": 1390, "tamanho": 74, "palavras": 3}
+}

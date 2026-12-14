@@ -1,0 +1,19 @@
+name: Deu problema
+description: Algo não funcionou na instalação ou num vídeo
+labels: [problema]
+body:
+  - type: textarea
+    attributes:
+      label: O que aconteceu?
+      description: O que tu pediu e o que saiu. Um print ajuda muito.
+    validations: { required: true }
+  - type: dropdown
+    attributes:
+      label: Sistema
+      options: [Windows, Mac, Linux]
+    validations: { required: true }
+  - type: textarea
+    attributes:
+      label: Saída do "kagami doutor"
+      description: Peça ao Claude "roda o kagami doutor e me mostra". Tire o teu nome de usuário dos caminhos antes de colar.
+      render: text

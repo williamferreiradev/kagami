@@ -1,0 +1,365 @@
+{
+ "licenca": "CC0 1.0. Origem: SFX Kit, Wyzowl, https://github.com/wyzowl/sfx-kit",
+ "sons": {
+  "popP": {
+   "arquivo": "pop-small-in.wav",
+   "sync": 0.01,
+   "dur": 0.04,
+   "usa": [
+    "Elements appearing or scaling up into view",
+    "Icons, badges and stickers popping in"
+   ]
+  },
+  "popM": {
+   "arquivo": "pop-medium-in.wav",
+   "sync": 0.011,
+   "dur": 0.06,
+   "usa": [
+    "Elements appearing or scaling up into view",
+    "Icons, badges and stickers popping in"
+   ]
+  },
+  "popG": {
+   "arquivo": "pop-large-in.wav",
+   "sync": 0.011,
+   "dur": 0.112,
+   "usa": [
+    "Elements appearing or scaling up into view",
+    "Icons, badges and stickers popping in"
+   ]
+  },
+  "bolha": {
+   "arquivo": "pop-small-bubble.wav",
+   "sync": 0.01,
+   "dur": 0.081,
+   "usa": [
+    "Playful appear moments",
+    "Chat bubbles and messages appearing"
+   ]
+  },
+  "whoosh": {
+   "arquivo": "whoosh-fast-medium.wav",
+   "sync": 0.096,
+   "dur": 0.252,
+   "usa": [
+    "Cards flicking in or out",
+    "Carousel and tab swipes"
+   ]
+  },
+  "whooshSuave": {
+   "arquivo": "whoosh-fast-soft.wav",
+   "sync": 0.099,
+   "dur": 0.25,
+   "usa": [
+    "Small icons or text sliding in",
+    "A line of text changing"
+   ]
+  },
+  "whooshForte": {
+   "arquivo": "whoosh-fast-hard.wav",
+   "sync": 0.092,
+   "dur": 0.252,
+   "usa": [
+    "Whip pans",
+    "Fast cuts between scenes"
+   ]
+  },
+  "transicao": {
+   "arquivo": "whoosh-slow-soft.wav",
+   "sync": 0.452,
+   "dur": 1.049,
+   "usa": [
+    "Slow camera drifts",
+    "Large shapes moving gently"
+   ]
+  },
+  "reverso": {
+   "arquivo": "reverse-whoosh-short-soft.wav",
+   "sync": 0.336,
+   "dur": 0.509,
+   "usa": [
+    "Something collapsing or shrinking into a point",
+    "The build into a hard cut, a hit or a reveal"
+   ]
+  },
+  "swipe": {
+   "arquivo": "swipe-fast-soft.wav",
+   "sync": 0,
+   "dur": 0.206,
+   "usa": [
+    "Swiping between screens or photos",
+    "Dismissing a card or notification"
+   ]
+  },
+  "flash": {
+   "arquivo": "mechanical-shutter-light.wav",
+   "sync": 0.01,
+   "dur": 0.11,
+   "usa": [
+    "A screenshot or photo being taken",
+    "Capturing a moment, snapshot transitions"
+   ]
+  },
+  "espelho": {
+   "arquivo": "shimmer-short-bright.wav",
+   "sync": 0.013,
+   "dur": 0.511,
+   "usa": [
+    "Positive reveals: a result, a product, a logo",
+    "Elements lighting up or being highlighted"
+   ]
+  },
+  "brilho": {
+   "arquivo": "shimmer-medium-sparkle.wav",
+   "sync": 0.011,
+   "dur": 1.105,
+   "usa": [
+    "Magic moments: something new, delightful or premium",
+    "Elements lighting up or being highlighted"
+   ]
+  },
+  "impacto": {
+   "arquivo": "impact-heavy-firm.wav",
+   "sync": 0.011,
+   "dur": 0.3,
+   "usa": [
+    "Big elements landing",
+    "A product or device set down with weight"
+   ]
+  },
+  "impactoForte": {
+   "arquivo": "impact-heavy-hard.wav",
+   "sync": 0.01,
+   "dur": 0.3,
+   "usa": [
+    "Big elements landing",
+    "A product or device set down with weight"
+   ]
+  },
+  "impactoGrave": {
+   "arquivo": "impact-deep-hard.wav",
+   "sync": 0.01,
+   "dur": 1.205,
+   "usa": [
+    "Big, weighty landings with real bass",
+    "A title or object slamming down"
+   ]
+  },
+  "subgrave": {
+   "arquivo": "bass-sub-drop-short.wav",
+   "sync": 0.021,
+   "dur": 1.175,
+   "usa": [
+    "The moment after a build: a reveal, a logo or a big statement",
+    "Scene changes and title cards with weight"
+   ]
+  },
+  "subida": {
+   "arquivo": "riser-1s-soft.wav",
+   "sync": 0.982,
+   "dur": 1.19,
+   "usa": [
+    "Building up to a reveal: a logo, a product, a big number",
+    "Leading into a new section"
+   ]
+  },
+  "subidaLonga": {
+   "arquivo": "riser-2s-strong.wav",
+   "sync": 1.978,
+   "dur": 2.195,
+   "usa": [
+    "Building up to a reveal: a logo, a product, a big number",
+    "Leading into a new section"
+   ]
+  },
+  "tique": {
+   "arquivo": "data-tick.wav",
+   "sync": 0.008,
+   "dur": 0.018,
+   "usa": [
+    "A number stepping up or down",
+    "Each value of a counter (repeat it, a little varied)"
+   ]
+  },
+  "barra": {
+   "arquivo": "data-bar-grow.wav",
+   "sync": 0.328,
+   "dur": 0.35,
+   "usa": [
+    "A bar in a chart growing",
+    "A level meter rising"
+   ]
+  },
+  "digitar": {
+   "arquivo": "keyboard-typing-quick-medium.wav",
+   "sync": 0,
+   "dur": 1.656,
+   "usa": [
+    "Text being typed into a field or document",
+    "Typing that lasts about 1.6 seconds"
+   ]
+  },
+  "digitarCurto": {
+   "arquivo": "keyboard-typing-quick-short.wav",
+   "sync": 0,
+   "dur": 0.73,
+   "usa": [
+    "Text being typed into a field or document",
+    "Typing that lasts about 0.75 seconds"
+   ]
+  },
+  "clique": {
+   "arquivo": "click-mouse-firm.wav",
+   "sync": 0.009,
+   "dur": 0.094,
+   "usa": [
+    "Mouse clicks in software demos",
+    "A cursor clicking a link or button"
+   ]
+  },
+  "toque": {
+   "arquivo": "click-tap-firm.wav",
+   "sync": 0.009,
+   "dur": 0.024,
+   "usa": [
+    "Touchscreen taps in app demos",
+    "A finger tapping a card or tile"
+   ]
+  },
+  "sucesso": {
+   "arquivo": "notification-success-clear.wav",
+   "sync": 0,
+   "dur": 0.606,
+   "usa": [
+    "A task completed or a form submitted",
+    "A tick or checkmark appearing"
+   ]
+  },
+  "fanfarra": {
+   "arquivo": "notification-success-fanfare.wav",
+   "sync": 0,
+   "dur": 0.524,
+   "usa": [
+    "A task done, a goal reached, a right answer",
+    "A tick, a badge or a reward appearing"
+   ]
+  },
+  "erro": {
+   "arquivo": "digital-denied.wav",
+   "sync": 0,
+   "dur": 0.35,
+   "usa": [
+    "Access denied, a wrong password, a blocked action",
+    "A security block or firewall"
+   ]
+  },
+  "erroLeve": {
+   "arquivo": "notification-failure-minor.wav",
+   "sync": 0,
+   "dur": 0.748,
+   "usa": [
+    "A wrong answer, a mistake or a failed attempt",
+    "A cross, a warning or something that didn't work"
+   ]
+  },
+  "decifrar": {
+   "arquivo": "digital-decrypt.wav",
+   "sync": 0.659,
+   "dur": 1.262,
+   "usa": [
+    "Decrypted, unlocked, access granted",
+    "A password cracked or a code solved"
+   ]
+  },
+  "falha": {
+   "arquivo": "digital-glitch-clear.wav",
+   "sync": 0.018,
+   "dur": 0.24,
+   "usa": [
+    "A digital error or interference",
+    "A screen or text glitching"
+   ]
+  },
+  "enviada": {
+   "arquivo": "notification-message-out-clear.wav",
+   "sync": 0.052,
+   "dur": 0.568,
+   "usa": [
+    "A message or email being sent",
+    "Sharing or posting"
+   ]
+  },
+  "recebida": {
+   "arquivo": "notification-message-in-clear.wav",
+   "sync": 0.041,
+   "dur": 0.607,
+   "usa": [
+    "A message or email arriving",
+    "A chat bubble appearing"
+   ]
+  },
+  "caneta": {
+   "arquivo": "writing-marker-draw.wav",
+   "sync": 0,
+   "dur": 1.063,
+   "usa": [
+    "Lines, arrows, shapes and diagrams being drawn",
+    "Whiteboard animations"
+   ]
+  },
+  "tesoura": {
+   "arquivo": "props-scissors.wav",
+   "sync": 0.158,
+   "dur": 0.19,
+   "usa": [
+    "Cutting costs, prices or red tape",
+    "Cutting something out or to size"
+   ]
+  },
+  "papel": {
+   "arquivo": "foley-paper-slide.wav",
+   "sync": 0.006,
+   "dur": 0.492,
+   "usa": [
+    "Documents, letters and invoices appearing",
+    "Pages turning or notes being handled"
+   ]
+  },
+  "relogio": {
+   "arquivo": "time-clock-fast.wav",
+   "sync": 0,
+   "dur": 2.534,
+   "usa": [
+    "Time running out, urgency",
+    "A deadline approaching"
+   ]
+  },
+  "moeda": {
+   "arquivo": "money-coin-drop.wav",
+   "sync": 0.01,
+   "dur": 0.681,
+   "usa": [
+    "A saving or a small payment",
+    "Tips, change, a coin of the realm"
+   ]
+  },
+  "registradora": {
+   "arquivo": "money-register.wav",
+   "sync": 0.093,
+   "dur": 0.912,
+   "usa": [
+    "A sale made, revenue in",
+    "Ka-ching: profit, pricing and offers"
+   ]
+  },
+  "camera": {
+   "arquivo": "mechanical-shutter-heavy.wav",
+   "sync": 0.01,
+   "dur": 0.184,
+   "usa": [
+    "A screenshot or photo being taken",
+    "Capturing a moment, snapshot transitions"
+   ]
+  }
+ }
+}

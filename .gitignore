@@ -1,0 +1,22 @@
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+# o que os comandos geram
+.cache/
+.corte.txt
+provas/
+mix.wav
+voz-crua.wav
+cortes.json
+folha.jpg
+folha-*.jpg
+gancho.jpg
+raio-x.png
+reflexo.png
+reflexo.json
+legenda.srt
+base.mp4
+exemplos/**/*.mp4
+/kagami/
+!/docs/**
