@@ -5,6 +5,11 @@ from .base import SKILL, Erro, abrir_navegador, diz, ff, ffmpeg, gravar_json, in
 from . import fala, som
 
 MOTOR = SKILL / 'motor'
+MOTOR3D = SKILL / 'motor3d'   # modo 3D: projeto com cena3d.js em vez de cenas.js
+
+
+def e_3d(proj):
+    return (Path(proj) / 'cena3d.js').exists()
 mimetypes.add_type('text/javascript', '.js'); mimetypes.add_type('font/woff2', '.woff2'); mimetypes.add_type('image/webp', '.webp')
 
 
@@ -27,7 +32,7 @@ class Fila(http.server.ThreadingHTTPServer):
 class Servidor:
     """Serve a pasta do video por cima do motor, so para este computador."""
     def __init__(self, proj, porta=0):
-        dados = dados_js(proj).encode('utf-8')
+        dados = dados_js(proj).encode('utf-8'); m3 = e_3d(proj)
         class M(http.server.BaseHTTPRequestHandler):
             protocol_version = 'HTTP/1.1'
             def log_message(self, *a): pass
@@ -35,7 +40,10 @@ class Servidor:
                 u = urllib.parse.unquote(self.path.split('?')[0]).lstrip('/') or 'index.html'
                 if u == 'dados.js':
                     return self.manda(dados_js(proj).encode('utf-8') if porta else dados, 'text/javascript')
-                bases = [MOTOR] if u in ('index.html', 'motor.js', 'motor.css', 'pecas.js') or u.startswith('fontes/') else [proj]
+                if m3:
+                    bases = [MOTOR3D] if u in ('index.html', 'kagami3d.js') or u.startswith('three/') else [MOTOR] if u.startswith('fontes/') else [proj]
+                else:
+                    bases = [MOTOR] if u in ('index.html', 'motor.js', 'motor.css', 'pecas.js') or u.startswith('fontes/') else [proj]
                 for b in bases:
                     f = (b / u).resolve()
                     if f.is_file() and f.is_relative_to(b.resolve()):
@@ -60,7 +68,7 @@ class Servidor:
     def __exit__(self, *a): self.s.shutdown(); self.s.server_close()
 
 
-def abrir(pw, porta):
+def abrir(pw, porta, arquivo='cenas.js'):
     for vez in (1, 2):
         nav, pag = abrir_navegador(pw); caiu = []; pag.on('requestfailed', lambda r: caiu.append(r.url))
         try:
@@ -72,18 +80,18 @@ def abrir(pw, porta):
         nav.close()
         if not caiu:
             break      # erro de verdade no cenas.js: repetir nao adianta
-    raise Erro('cenas.js: ' + e)
+    raise Erro(f'{arquivo}: ' + e)
 
 
 def preparar(proj):
     """Abre uma vez para saber quais videos entram, extrai os quadros deles e devolve o resumo do motor."""
     from playwright.sync_api import sync_playwright
-    if not (proj / 'cenas.js').exists():
-        raise Erro(f'Falta cenas.js em {proj}')
-    cache = proj / '.cache'; cache.mkdir(exist_ok=True)
+    if not (proj / 'cenas.js').exists() and not e_3d(proj):
+        raise Erro(f'Falta cenas.js (ou cena3d.js, no modo 3D) em {proj}')
+    cache = proj / '.cache'; cache.mkdir(exist_ok=True); arq = 'cena3d.js' if e_3d(proj) else 'cenas.js'
     def resumo():
         with Servidor(proj) as s, sync_playwright() as pw:
-            nav, pag = abrir(pw, s.porta); r = pag.evaluate('window.SAIDA'); nav.close(); return r
+            nav, pag = abrir(pw, s.porta, arq); r = pag.evaluate('window.SAIDA'); nav.close(); return r
     r = resumo(); inf = ler_json(cache / 'videos.json', {}); mudou = False
     for v in r['videos']:
         arq = proj / v
@@ -128,7 +136,7 @@ def provas(proj, tempos=None, colunas=6):
     tempos = sorted({round(min(max(0, t), r['dur'] - .03), 2) for t in tempos}); ims, ach = [], {}
     (proj / 'provas').mkdir(exist_ok=True); [f.unlink() for f in (proj / 'provas').glob('*.jpg')]
     with Servidor(proj) as s, sync_playwright() as pw:
-        nav, pag = abrir(pw, s.porta); cdp = pag.context.new_cdp_session(pag)
+        nav, pag = abrir(pw, s.porta, 'cena3d.js' if e_3d(proj) else 'cenas.js'); cdp = pag.context.new_cdp_session(pag)
         for t in tempos:
             pag.evaluate('t=>renderFrame(t)', t); b = foto(cdp, 86); (proj / 'provas' / f'{t:06.2f}.jpg').write_bytes(b); ims.append((t, Image.open(io.BytesIO(b)).resize((270, 480))))
         n = max(2, int(r['dur'] * 5))   # o revisor olha 5 instantes por segundo, nao so os da folha
@@ -150,7 +158,7 @@ def provas(proj, tempos=None, colunas=6):
 def fatia(proj, porta, a, b, fps, saida, rapido):
     from playwright.sync_api import sync_playwright
     with sync_playwright() as pw:
-        nav, pag = abrir(pw, porta); cdp = pag.context.new_cdp_session(pag)
+        nav, pag = abrir(pw, porta, 'cena3d.js' if e_3d(proj) else 'cenas.js'); cdp = pag.context.new_cdp_session(pag)
         esc = ['-vf', 'scale=540:960'] if rapido else []
         p = subprocess.Popen([ffmpeg(), '-v', 'error', '-y', '-f', 'image2pipe', '-c:v', 'mjpeg', '-framerate', str(fps), '-i', '-', *esc, '-c:v', 'libx264', '-crf', '25' if rapido else '17', '-preset', 'veryfast' if rapido else 'medium', '-pix_fmt', 'yuv420p', '-color_range', 'tv', '-bf', '0', '-g', str(fps), saida], stdin=subprocess.PIPE)
         for q in range(a, b):

@@ -35,6 +35,7 @@ It installs everything by itself, in one folder (`~/.kagami`, about 1.3 GB). No 
 | A Reel, TikTok or Short link | Its x-ray, why it works, and **your own** video with the same structure |
 | A raw phone recording | Silences and mistakes cut, word-by-word captions, zooms, animation, sound |
 | Just a topic | Script, voice, visuals and the finished MP4 |
+| A 3D AI-made video (blocky character, miniature set, board game) | The same kind of video in **real 3D**: lights, soft shadows, depth of field, flying camera, with **your** character ([example](docs/tabuleiro3d.mp4)) |
 
 It talks to you in your language. The guides and commands are in Portuguese, and Claude handles that for you. The free voice supports Portuguese, English and Spanish.
 

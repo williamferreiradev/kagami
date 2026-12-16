@@ -1,6 +1,6 @@
 ---
 name: kagami
-description: Kagami (鏡, espelho) transforma um vídeo que a pessoa ama em um vídeo novo com a cara dela. Recebe um link ou arquivo de Reel, TikTok ou Short, tira o DNA (ritmo, cortes, gancho, cores, fala, som), explica por que funciona e cria um vídeo vertical 1080x1920 próprio com a mesma estrutura, sem copiar o conteúdo. Também edita gravação crua de celular (corta silêncio e erros, põe legenda, zoom, peças animadas e sons) e cria vídeo só a partir de um tema, com voz grátis. Instala tudo sozinha, sem administrador e sem chave paga. Use SEMPRE que a pessoa disser kagami, "espelha esse vídeo", "faz um igual a esse", "analisa esse Reel", "por que esse vídeo viralizou", "replica esse estilo", "edita minha gravação", "corta os silêncios", "põe legenda", "quero aprender a editar", "cria um Reel sobre...", colar o link de um vídeo para usar de referência, ou pedir para instalar a Kagami, mesmo sem citar a skill. Make, mirror, analyze or edit short vertical videos from a reference.
+description: Kagami (鏡, espelho) transforma um vídeo que a pessoa ama em um vídeo novo com a cara dela. Recebe um link ou arquivo de Reel, TikTok ou Short, tira o DNA (ritmo, cortes, gancho, cores, fala, som), explica por que funciona e cria um vídeo vertical 1080x1920 próprio com a mesma estrutura, sem copiar o conteúdo. Também edita gravação crua de celular (corta silêncio e erros, põe legenda, zoom, peças animadas e sons) e cria vídeo só a partir de um tema, com voz grátis. Espelha também vídeo feito em 3D com IA (bonequinho, maquete, tabuleiro): luz, sombra, fundo desfocado e câmera de verdade, com o personagem da pessoa. Instala tudo sozinha, sem administrador e sem chave paga. Use SEMPRE que a pessoa disser kagami, "espelha esse vídeo", "faz um igual a esse", "analisa esse Reel", "por que esse vídeo viralizou", "replica esse estilo", "faz igual esse 3D", "com o meu bonequinho", "edita minha gravação", "corta os silêncios", "põe legenda", "quero aprender a editar", "cria um Reel sobre...", colar o link de um vídeo para usar de referência, ou pedir para instalar a Kagami, mesmo sem citar a skill. Make, mirror, analyze or edit short vertical videos from a reference.
 license: MIT
 ---
 
@@ -65,6 +65,8 @@ Link que não baixa (privado, pede login): peça para a pessoa gravar a tela do 
 
 Leia `referencias/entender.md` e responda para você: qual é o gancho, o que cada bloco **faz** (e não o que diz), o que muda na tela e quando, e o que faria alguém salvar ou mandar para um amigo. Preencha a coluna "Função" do `dna.md`.
 
+**É 3D?** Sombra macia no chão, objetos com volume, fundo desfocado de miniatura, câmera andando no espaço: então o espelho é no **modo 3D**. Leia `referencias/3d.md` e desmonte a referência camada por camada (luz, lente, câmera, objetos, personagem, telas por cima) antes do roteiro. Nunca devolva em 2D um vídeo que a pessoa escolheu por ser 3D.
+
 Confira a frase grande do `raio-x.png` contra o que se ouve e lê no vídeo: a transcrição erra palavra. Errou? `kagami raiox kagami/ref-<nome> --gancho "frase certa"`. Mostre a imagem à pessoa e, em até 6 linhas, **o porquê**: 3 coisas que esse vídeo faz bem e 1 que dá para fazer melhor. Separe o que foi medido do que é a tua leitura. Viralizar tem causa que a gente não vê: não prometa views.
 
 ## 4 · Refletir
@@ -80,7 +82,7 @@ Mostre roteiro + storyboard na conversa e feche com a terceira pergunta: **"Curt
 ## 5 · Montar
 
 ```
-kagami novo kagami/<nome> --ref kagami/ref-<nome>    # já traz as cores da referência
+kagami novo kagami/<nome> --ref kagami/ref-<nome>    # já traz as cores da referência (referência 3D: some --modo 3d)
 # voz da pessoa (áudio ou vídeo):
 kagami cortar "<gravação>" kagami/<nome>             # tira silêncio; com ruído, some --limpar
 # ou voz grátis: escreva roteiro.txt na pasta e
@@ -109,6 +111,8 @@ KAGAMI({
 - As peças se arrumam em coluna, encolhem e crescem sozinhas. Use `x` e `y` só quando precisar mesmo.
 - Siga o ritmo medido: se a referência traz 1 novidade por segundo, a tua também. Nos 3 primeiros segundos, nunca menos.
 - Se nenhuma peça conta a ideia, invente com `K.livre`. É daí que sai o momento que a pessoa lembra. Todo vídeo merece **um**.
+
+**Modo 3D**: o vídeo mora em `cena3d.js`, e não em `cenas.js`. Leia `referencias/3d.md` e `exemplos/tabuleiro3d/cena3d.js` inteiros antes de escrever. Os comandos (`provas`, `render`, `previa`) são os mesmos: a Kagami percebe o modo sozinha.
 
 ## 6 · Conferir
 
@@ -152,6 +156,7 @@ Pedido de mudança: mexa só no que ela falou, rode `provas` de novo e entregue.
 | Arquivo | Quando ler |
 |---|---|
 | `referencias/pecas.md` | Antes de escrever `cenas.js` |
+| `referencias/3d.md` | Quando a referência é 3D (antes do roteiro e antes do `cena3d.js`) |
 | `referencias/entender.md` | Ao analisar uma referência |
 | `referencias/roteiro.md` | Ao escrever a fala |
 | `referencias/estilo.md` | Ao escolher cor, fonte, legenda e transição |

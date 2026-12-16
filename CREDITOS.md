@@ -9,6 +9,7 @@ O código da Kagami é MIT. Estas partes são de outras pessoas, com a licença 
 | 12 famílias de fontes em `motor/fontes` | SIL OFL 1.1 (`motor/fontes/LICENCA-OFL.txt`) |
 | 40 efeitos em `sons`, do SFX Kit da Wyzowl | CC0 (`sons/LICENCA-CC0.txt`) |
 | O kanji 鏡 em `docs/kagami.svg`, desenhado a partir da Shippori Mincho | SIL OFL 1.1 |
+| [three.js](https://threejs.org) r187 e os complementos usados, em `motor3d/three` (modo 3D) | MIT (`motor3d/three/LICENSE`) |
 
 **Baixado na instalação, fora do repositório**
 
