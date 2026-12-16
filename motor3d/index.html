@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Kagami 鏡 3D</title>
+<style>
+@font-face { font-family: KTexto; font-weight: 800; src: url(fontes/inter-800.woff2) format('woff2'); }
+@font-face { font-family: KTexto; font-weight: 900; src: url(fontes/inter-900.woff2) format('woff2'); }
+html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+canvas { position: absolute; left: 0; top: 0; }
+</style>
+<script type="importmap">{ "imports": { "three": "./three/three.module.js", "three/addons/": "./three/addons/" } }</script>
+</head>
+<body>
+<!-- dados.js e montado na hora pelo kagami.py: palavras, estilo e duracao da voz -->
+<script src="dados.js"></script>
+<script>
+  // as fontes carregam antes do primeiro quadro
+  document.fonts.load('900 40px KTexto'); document.fonts.load('800 40px KTexto');
+  const mostraErro = e => {
+    const l = /cena3d\.js[^:]*:(\d+)/.exec((e && e.stack) || '');
+    window.DEU_ERRO = window.DEU_ERRO || (String(e && e.message || e) + (l ? ` (cena3d.js, linha ${l[1]})` : ''));
+    document.body.insertAdjacentHTML('beforeend', `<pre style="position:fixed;inset:0;color:#f66;font:28px monospace;padding:40px;white-space:pre-wrap;z-index:9;background:#000d">${String(window.DEU_ERRO).replace(/</g, '&lt;')}</pre>`);
+  };
+  addEventListener('error', e => mostraErro(e.error || e.message));
+  addEventListener('unhandledrejection', e => mostraErro(e.reason));
+</script>
+<script type="module">
+  try {
+    const c = document.createElement('canvas').getContext('webgl2');
+    if (!c) throw new Error('este navegador nao desenha 3D (WebGL desligado). Rode kagami doutor.');
+    await import('./cena3d.js');
+    if (!window.renderFrame) throw new Error('o cena3d.js precisa chamar cena({ quadro, tela }) no fim');
+  } catch (e) { mostraErro(e) }
+</script>
+</body></html>

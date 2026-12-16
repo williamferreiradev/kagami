@@ -6,7 +6,7 @@
   kagami olhar <link|arquivo> [pasta]    tira o DNA de uma referencia        [--modelo small|medium] [--lingua pt] [--sem-fala]
   kagami raiox <pasta-ref> --gancho "..."  refaz o raio-x com a 1a fala corrigida
   kagami quadro <video> 3.2 [4.1 ...]    quadros grandes desses segundos
-  kagami novo <nome> [--ref pasta]       cria a pasta do video, ja com as cores da referencia [--exemplo ritmo]
+  kagami novo <nome> [--ref pasta]       cria a pasta do video, ja com as cores da referencia [--exemplo ritmo] [--modo 3d]
   kagami voz <pasta>                     fala o roteiro.txt com a voz gratis [--voz pm_alex] [--ritmo 1.1] [--lingua pt-br]
   kagami cortar <gravacao> <pasta>       corta silencio de audio ou video    [--folga 0.06] [--limpar] [--limiar -35]
   kagami palavras <pasta>                ouve e marca o segundo de cada palavra [--modelo] [--lingua] [--dica "nomes"]
@@ -40,7 +40,7 @@ KAGAMI({
 
 def novo(a):
     p = Path(a.nome); p = p if p.is_absolute() else Path.cwd() / p.parent / slug(p.name)
-    if (p / 'cenas.js').exists():
+    if (p / 'cenas.js').exists() or (p / 'cena3d.js').exists():
         raise Erro(f'Ja existe um video em {p}. Escolha outro nome.')
     if a.exemplo:
         o = SKILL / 'exemplos' / a.exemplo
@@ -56,7 +56,10 @@ def novo(a):
         c = d['cores']; e['cores'].update({k: c[k] for k in ('fundo', 'texto', 'destaque') if c.get(k)}); e['_referencia'] = Path(a.ref).name
     if perfil().get('cor'):
         e['cores']['destaque'] = perfil()['cor']
-    gravar_json(p / 'estilo.json', e); (p / 'cenas.js').write_text(CENAS, encoding='utf-8'); diz(f'pasta pronta: {p}\nfalta: voz (kagami voz ou kagami cortar), kagami palavras, cenas.js')
+    gravar_json(p / 'estilo.json', e)
+    if a.modo == '3d':   # espelho de video feito em 3D: luz, sombra, lente e camera de verdade (referencias/3d.md)
+        shutil.copy(SKILL / 'motor3d' / 'modelo.js', p / 'cena3d.js'); diz(f'pasta pronta (modo 3D): {p}\nfalta: voz (kagami voz ou kagami cortar), kagami palavras, cena3d.js'); return
+    (p / 'cenas.js').write_text(CENAS, encoding='utf-8'); diz(f'pasta pronta: {p}\nfalta: voz (kagami voz ou kagami cortar), kagami palavras, cenas.js')
 
 
 def doutor(_):
@@ -72,6 +75,12 @@ def doutor(_):
     diz('  ' + ('ok  transcricao baixada' if ouve else '--  transcricao: baixa sozinha na 1a vez'))
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
         p = Path(d) / 'teste'; p.mkdir(); gravar_json(p / 'estilo.json', {'fps': 24}); (p / 'cenas.js').write_text("KAGAMI({duracao:1,cenas:[{de:0,pecas:[K.texto({texto:'ok'})]}]})", encoding='utf-8'); video.render(p, rapido=True, abas=1)
+        p3 = Path(d) / 'teste3d'; p3.mkdir(); gravar_json(p3 / 'estilo.json', {'fps': 24})   # modo 3D: precisa de WebGL no navegador
+        (p3 / 'cena3d.js').write_text("import * as K from './kagami3d.js'; const P = K.palco(); const b = K.boneco(); K.cena({ dur: .5, quadro(T) { b.reset(T); P.mira(K.V(0, 1.6, 6), K.V(0, 1.2, 0)) } });", encoding='utf-8')
+        try:
+            video.render(p3, rapido=True, abas=1); diz('  ok  modo 3D (WebGL)')
+        except Erro as x:
+            diz(f'  --  modo 3D indisponivel neste PC: {x}')
         if tem_voz and ouve:   # fala uma frase e ouve de volta
             diz('testando a voz e a transcricao...'); (p / 'r.txt').write_text('Olá, eu sou a Kagami, e já estou pronta.', encoding='utf-8'); fala.falar(p / 'r.txt', p / 'v.wav'); pal, _ = fala.ouvir(p / 'v.wav', lingua='pt')
             if len(pal) < 4:
@@ -90,7 +99,7 @@ def main():
             n = '--' + k.replace('_', '-'); q.add_argument(n, action='store_true') if v is False else q.add_argument(n, type=v[0], default=v[1])
         return q
     S, F, I = str, float, int
-    c('doutor'); c('baixar', modelo=(S, 'small')); c('novo', 'nome', ref=(S, None), exemplo=(S, None)); c('voz', 'pasta', voz=(S, None), ritmo=(F, 1.1), lingua=(S, 'pt-br'))
+    c('doutor'); c('baixar', modelo=(S, 'small')); c('novo', 'nome', ref=(S, None), exemplo=(S, None), modo=(S, None)); c('voz', 'pasta', voz=(S, None), ritmo=(F, 1.1), lingua=(S, 'pt-br'))
     c('olhar', 'alvo', modelo=(S, 'small'), lingua=(S, None), sem_fala=False).add_argument('pasta', nargs='?', default='referencia')
     c('raiox', 'pasta', gancho=(S, None)); c('quadro', 'video').add_argument('tempos', nargs='+', type=F); c('cortar', 'gravacao', 'pasta', folga=(F, .06), limiar=(F, None), limpar=False); c('palavras', 'pasta', modelo=(S, 'small'), lingua=(S, None), dica=(S, None)); c('tirar', 'pasta').add_argument('trechos', nargs='+')
     c('provas', 'pasta').add_argument('tempos', nargs='*', type=F); c('previa', 'pasta', porta=(I, 8765)); c('render', 'pasta', rascunho=False, fps=(I, None), musica=(S, None), musica_db=(F, -22), efeitos_db=(F, -13), abas=(I, None), saida=(S, None)); c('comparar', 'ref', 'video', saida=(S, None)); c('perfil').add_argument('campos', nargs='*')

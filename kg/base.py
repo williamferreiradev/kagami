@@ -87,7 +87,7 @@ def navegador_do_pc():
 
 
 def abrir_navegador(pw, largura=1080, altura=1920):
-    args = ['--force-color-profile=srgb', '--autoplay-policy=no-user-gesture-required', '--hide-scrollbars']
+    args = ['--force-color-profile=srgb', '--autoplay-policy=no-user-gesture-required', '--hide-scrollbars', '--enable-webgl', '--enable-unsafe-swiftshader']   # webgl: modo 3D (sem placa de video, cai no desenho por software)
     if os.name == 'nt':
         args += ['--use-angle=d3d11', '--ignore-gpu-blocklist']
     exe = navegador_do_pc()

@@ -74,6 +74,7 @@ Como plugin: `claude plugin marketplace add williamferreiradev/kagami` e depois 
 | 🔗 **O link de um Reel, TikTok ou Short** | O raio-x dele, o porquê de funcionar, e um vídeo **teu** com a mesma estrutura |
 | 📱 **Uma gravação crua do celular** | Sem silêncio, sem erro, com legenda palavra por palavra, zoom, animação e som |
 | 💡 **Só um tema** | Roteiro, voz, visual e o MP4 pronto |
+| 🧊 **Um vídeo 3D feito com IA** (bonequinho, maquete, tabuleiro) | O mesmo tipo de vídeo em **3D de verdade**: luz, sombra, fundo desfocado, câmera que voa, com o **teu** personagem ([exemplo](docs/tabuleiro3d.mp4)) |
 | 🤔 **"Por que esse vídeo funciona?"** | Uma aula curta em cima do vídeo que tu escolheu |
 
 Pede do teu jeito, como falaria com um amigo editor:
@@ -111,6 +112,7 @@ No fim de cada vídeo vem **uma lição**: o que foi feito e como fazer na mão,
 - **Cada vídeo é um arquivo só**, o `cenas.js`. As animações se prendem na fala (`quando('palavra')`): se a voz muda, o vídeo se acerta sozinho.
 - **19 peças prontas** (número que conta, gráfico, lista, conversa, janela de código, celular, carimbo, timeline…) e uma livre para desenhar o que tu imaginar.
 - **10 transições**, 8 estilos de legenda, 12 famílias de fontes e 40 efeitos sonoros, tudo livre para uso.
+- **Modo 3D** com [three.js](https://threejs.org): o vídeo mora no `cena3d.js`, com sala de estúdio, personagem de bloquinho (que vira burro), tabuleiro de estações, borrão de movimento e as mesmas telas de texto dos virais. Roda no mesmo navegador, sem instalar nada a mais.
 
 ## 🚫 O que ela não faz
 
